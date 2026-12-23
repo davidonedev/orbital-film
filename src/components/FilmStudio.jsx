@@ -218,9 +218,9 @@ export default function FilmStudio() {
           </div>
         )}
 
-        {/* atalhos de visão (canto inferior esquerdo) */}
+        {/* atalhos de visão (centralizados no celular/tablet, canto inferior esquerdo no desktop) */}
         <div className="absolute inset-x-0 bottom-0">
-          <div className="wrap flex flex-wrap items-center gap-2 pb-4">
+          <div className="wrap flex flex-wrap items-center justify-center gap-2 pb-12 lg:justify-start lg:pb-4">
             {/* girar / parar */}
             <button onClick={toggleRotate} aria-pressed={spinning} disabled={state !== 'ready'}
               aria-label={spinning ? 'Parar o giro do carro' : 'Girar o carro'}
@@ -251,15 +251,11 @@ export default function FilmStudio() {
         </div>
 
         {/* crédito do modelo 3D, discreto (exigido pela licença) */}
-        <div className="absolute left-[max(1.5rem,calc((100vw-1240px)/2))] top-4 z-10">
-          <button onClick={() => setInfoOpen((o) => !o)} aria-expanded={infoOpen} aria-label="Créditos do modelo 3D"
-            className="grid size-7 place-items-center rounded-full border border-white/25 font-serif text-sm font-bold italic text-white/55 transition-colors hover:border-white/60 hover:text-white">
-            i
-          </button>
+        <div className="absolute bottom-3 right-[max(1.5rem,calc((100vw-1240px)/2))] z-10 lg:bottom-4">
           {infoOpen && (
             <>
               <button aria-hidden="true" tabIndex={-1} className="fixed inset-0 cursor-default" onClick={() => setInfoOpen(false)} />
-              <div role="dialog" aria-label="Créditos do modelo 3D" className="relative mt-2 w-[280px] rounded-md bg-ink/95 p-4 text-xs leading-relaxed text-white/75 shadow-[0_0_0_1px_rgb(255_255_255/0.12)]">
+              <div role="dialog" aria-label="Créditos do modelo 3D" className="absolute bottom-full right-0 mb-2 w-[min(280px,calc(100vw-1.5rem))] rounded-md bg-ink/95 p-4 text-xs leading-relaxed text-white/75 shadow-[0_0_0_1px_rgb(255_255_255/0.12)]">
                 Modelo 3D baseado em{' '}
                 <a className="underline hover:text-white" href={car.url} target="_blank" rel="noopener">{car.title}</a>, por{' '}
                 <a className="underline hover:text-white" href={car.authorUrl} target="_blank" rel="noopener">{car.author}</a>, licença{' '}
@@ -268,6 +264,10 @@ export default function FilmStudio() {
               </div>
             </>
           )}
+          <button onClick={() => setInfoOpen((o) => !o)} aria-expanded={infoOpen} aria-label="Créditos do modelo 3D"
+            className="relative grid size-7 place-items-center rounded-full border border-white/25 bg-ink/60 font-serif text-sm font-bold italic text-white/55 transition-colors hover:border-white/60 hover:text-white">
+            i
+          </button>
         </div>
 
         {/* escolha do carro */}
