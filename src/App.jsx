@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import FilmStudio from './components/FilmStudio'
 import Films from './components/Films'
 import Services from './components/Services'
 import Showcase from './components/Showcase'
@@ -29,6 +30,7 @@ export default function App() {
       <Nav />
       <main id="topo">
         <Hero />
+        <FilmStudio />
         <Films />
         <Services />
         <Showcase />
