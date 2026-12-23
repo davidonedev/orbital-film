@@ -1,6 +1,11 @@
 # Modelos 3D do simulador
 
-## Modelos
+## volvo-s90.glb (exibido como "Sedã")
+"Volvo S90 Recharge (Free)" por lazercar (https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9),
+licença CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modificado: marcas removidas, materiais alterados, malha otimizada.
+Conversão documentada em models-3d/Volvo S90/web/LEIA-ME.md. Confirmar a licença na página e no Google Drive do autor antes de publicar.
+
+## Demais modelos
 
 Todos por Ddiaz Design (https://sketchfab.com/ddiaz-design), licença CC-BY-NC-SA-4.0
 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Versões otimizadas (Draco + WebP 1024px) dos originais em models-3d/.

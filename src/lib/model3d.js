@@ -8,6 +8,14 @@ const DDIAZ = { author: 'Ddiaz Design', authorUrl: 'https://sketchfab.com/ddiaz-
 
 export const cars = [
   {
+    // Volvo convertido sem marcas (emblemas e letreiros removidos) — exibido como carro genérico
+    id: 'sedan', label: 'Sedã', file: 'models/volvo-s90.glb',
+    title: 'Volvo S90 Recharge (Free)',
+    url: 'https://sketchfab.com/3d-models/volvo-s90-recharge-free-9462b07c10244fd4a28d86846dc9e3a9',
+    author: 'lazercar', authorUrl: 'https://sketchfab.com/lazercar',
+    license: 'CC BY 4.0', licenseUrl: 'http://creativecommons.org/licenses/by/4.0/',
+  },
+  {
     id: 'golf', label: 'Golf', file: 'models/golf-r32.glb',
     title: '2002 Volkswagen Golf R32 Mk4',
     url: 'https://sketchfab.com/3d-models/2002-volkswagen-golf-r32-mk4-57fa4f06ba3e4eb09572796a4d76f546',
