@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/* =====================================================================
+   ORBITAL FILM — DESIGN TOKENS (tema claro)
+   Direção: comunicação visual de oficina. Papel quente + tinta preta,
+   amarelo da logo (#FFD000) usado sempre CHAPADO (sem gradiente/brilho).
+   ===================================================================== */
+@theme {
+  /* Marca — amarelo Orbital, extraído da logo */
+  --color-brand-50: #fffbe0;
+  --color-brand-100: #fff4b0;
+  --color-brand-200: #ffec7a;
+  --color-brand-300: #ffe347;
+  --color-brand-400: #ffd91f;
+  --color-brand-500: #ffd000; /* primária */
+  --color-brand-600: #e0b600;
+  --color-brand-700: #a88700;
+  --color-brand-800: #6e5800;
+  --color-brand-900: #3d3200;
+  --color-brand-950: #1f1900;
+  /* Estados do botão primário: normal = 500, hover = um tom mais escuro, clique = mais um tom */
+  --color-brand-hover: #ecbf00;
+  --color-brand-pressed: #d3a600;
+
+  /* Neutros: papel e tinta */
+  --color-paper: #f6f3ea;
+  --color-paper-2: #ece7d8;
+  --color-ink: #151413;
+  --color-ink-2: #2b2926;
+  --color-muted: #5b584f;
+
+  /* Apoio (cores do "FILM" e do "Since 2013" na logo) — uso pontual */
+  --color-flame: #f97e01;
+  --color-sky: #1e6fd9;
+
+  /* Feedback */
+  --color-ok: #1f7a3d;
+  --color-danger: #c62828;
+
+  /* Tipografia: condensada pesada (eco da logo) + sans industrial */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+
+  /* Forma: cantos quase retos */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Movimento */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  ::selection { background: var(--color-brand-500); color: var(--color-ink); }
+}
+
+@utility wrap {
+  width: min(1240px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* Títulos: condensada pesada, caixa alta */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
