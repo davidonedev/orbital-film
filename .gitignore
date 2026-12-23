@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Arquivos originais dos modelos 3D (muito grandes para o GitHub).
+# O site usa as versões otimizadas em public/models/.
+# Ficam no repositório só os scripts e notas de conversão.
+models-3d/**
+!models-3d/**/
+!models-3d/**/*.py
+!models-3d/**/*.md
+
+# Skills de apoio ao desenvolvimento (não fazem parte do site)
+skills/
