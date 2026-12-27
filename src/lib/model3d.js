@@ -14,6 +14,14 @@ export const cars = [
     author: 'lazercar', authorUrl: 'https://sketchfab.com/lazercar',
     license: 'CC BY 4.0', licenseUrl: 'http://creativecommons.org/licenses/by/4.0/',
   },
+  {
+    // SUV de desenho genérico (sem marca); pintura e luzes alteradas na conversão
+    id: 'suv', label: 'SUV', file: 'models/suv.glb',
+    title: 'MMC Generic Small SUV Car',
+    url: 'https://sketchfab.com/3d-models/mmc-generic-small-suv-car-5db696c6ed5d4bdc87905c1040fa072a',
+    author: 'MMC Works', authorUrl: 'https://sketchfab.com/mmcworks',
+    license: 'CC BY 4.0', licenseUrl: 'http://creativecommons.org/licenses/by/4.0/',
+  },
 ]
 
 export const carById = (id) => cars.find((c) => c.id === id) ?? cars[0]
