@@ -5,6 +5,11 @@
 licença CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modificado: marcas removidas, materiais alterados, malha otimizada.
 Conversão documentada em models-3d/Volvo S90/web/LEIA-ME.md.
 
+## suv.glb (exibido como "SUV")
+"MMC Generic Small SUV Car" por MMC Works (https://sketchfab.com/3d-models/mmc-generic-small-suv-car-5db696c6ed5d4bdc87905c1040fa072a),
+licença CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modificado: pintura prata, faróis e lanternas refeitos, texturas otimizadas.
+Desenho genérico, sem marca. Conversão em models-3d/mmc_generic_small_suv_car/web/export_suv.py.
+
 ## Adicionar outro carro
 Use só modelos cuja licença permita uso comercial (CC BY, CC0 ou licença comercial comprada).
 Licenças "NC" (não comercial) não servem, nem com alterações: o modelo alterado continua sob a mesma licença.
