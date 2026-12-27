@@ -18,7 +18,8 @@ for o in bpy.context.scene.objects:
     if lvl == 0 and DECIMATE < 1.0 and o.type == 'MESH':
         dm = o.modifiers.new('web_decimate', 'DECIMATE'); dm.ratio = DECIMATE; dm.use_collapse_triangulate = True
 
-def principled(name, base=(1, 1, 1, 1), metallic=0.0, rough=0.05, transmission=0.0, alpha=1.0, blend='OPAQUE', coat=0.0):
+def principled(name, base=(1, 1, 1, 1), metallic=0.0, rough=0.05, transmission=0.0, alpha=1.0, blend='OPAQUE', coat=0.0,
+               emission=None, strength=0.0):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -31,6 +32,9 @@ def principled(name, base=(1, 1, 1, 1), metallic=0.0, rough=0.05, transmission=0
     b.inputs['Transmission Weight'].default_value = transmission
     b.inputs['Alpha'].default_value = alpha
     if coat: b.inputs['Coat Weight'].default_value = coat
+    if emission:
+        b.inputs['Emission Color'].default_value = emission
+        b.inputs['Emission Strength'].default_value = strength
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     mat.blend_method = blend
     return mat
@@ -71,6 +75,40 @@ for o in bpy.context.scene.objects:
     for sl in o.material_slots:
         if sl.material and sl.material.name in ('blue Glossy', 'yellow Glossy'): sl.material = black
         elif sl.material and sl.material.name in ('infotainmentScreen', 'Speedometer'): sl.material = screen
+
+# 2c) faróis e lanternas. O site não renderiza transmissão: os vidros das luzes viravam uma capa
+#     branca genérica e o miolo cinza se confundia com a lataria. Aqui eles viram lentes transparentes
+#     (nomes sem "glass", para o simulador não tratá-las como vidro de janela), refletores metálicos
+#     e luzes acesas: rodagem em "T" branca na frente, lanternas vermelhas atrás.
+lens_clear = principled('Lens Clear', base=(1, 1, 1, 1), rough=0.0, alpha=0.12, blend='BLEND')
+lens_red = principled('Lens Red', base=(0.55, 0.0, 0.02, 1), rough=0.02, alpha=0.82, blend='BLEND',
+                      emission=(1.0, 0.02, 0.02, 1), strength=0.6)
+lens_amber = principled('Lens Amber', base=(0.9, 0.45, 0.1, 1), rough=0.02, alpha=0.55, blend='BLEND')
+trim_black = principled('Light Trim Black', base=(0.005, 0.005, 0.006, 1), rough=0.08)
+drl = principled('Light DRL', base=(1, 1, 1, 1), rough=0.3, emission=(0.92, 0.96, 1.0, 1), strength=6.0)
+led = principled('Light LED', base=(1, 1, 1, 1), rough=0.3, emission=(0.92, 0.96, 1.0, 1), strength=2.5)
+tail_glow = principled('Light Tail Glow', base=(0.6, 0.0, 0.0, 1), rough=0.3, emission=(1.0, 0.03, 0.02, 1), strength=3.0)
+LIGHT_MATS = {
+    'Glass headlights': lens_clear, 'Glass_wavey': lens_clear, 'heaxagon glass': lens_clear,
+    'Black Glass': trim_black, 'GlassRunninglight': drl,
+    'Glass Taillight': lens_red, 'Translucent_Glass': tail_glow, 'Translucent_Glass.001': tail_glow, 'emission': tail_glow,
+    'turnsignal': lens_amber,
+}
+LIGHT_OBJS = {'Emitters Headlight': led}  # projetores LED dentro do farol
+swapped = 0
+for o in bpy.context.scene.objects:
+    for sl in o.material_slots:
+        if not sl.material: continue
+        new = LIGHT_OBJS.get(o.name.strip()) or LIGHT_MATS.get(sl.material.name)
+        if new is not None and sl.material is not new: sl.material = new; swapped += 1
+# miolo do farol: mantém a textura original, mas com brilho metálico de refletor
+ins = bpy.data.materials.get('Headlight Insides')
+if ins and ins.use_nodes:
+    for bsdf in [n for n in ins.node_tree.nodes if n.type == 'BSDF_PRINCIPLED']:
+        for k, v in (('Metallic', 0.9), ('Roughness', 0.15)):
+            for l in list(bsdf.inputs[k].links): ins.node_tree.links.remove(l)
+            bsdf.inputs[k].default_value = v
+print('LUZES_TROCADAS', swapped)
 
 # 3) interior bege (Tan) onde existir a variação
 for mat in bpy.data.materials:
